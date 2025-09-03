@@ -1,0 +1,13 @@
+import request from "supertest";
+import app from "../src/app";
+
+describe("GET /ping", () => {
+  it("should return pong", async () => {
+    const res = await request(app).get("/ping");
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({
+      status: "success",
+      data: { pong: true, date: expect.any(String) },
+    });
+  });
+});
